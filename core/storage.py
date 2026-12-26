@@ -81,7 +81,7 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "language": "en",  # en | fa
     "ui_mode": "detailed",  # simple | detailed
     "onboarding_completed": False,
-    "theme": "obsidian",
+    "theme": "rokh-dark",
     "custom_accent": "",
     "adaptive_accent": True,
     "motion": "full",  # full | reduced | instant
@@ -154,7 +154,7 @@ DEFAULT_SETTINGS: dict[str, Any] = {
         "maximized": False,
     },
     "sort_by": "last_played",  # title | last_played | playtime | added
-    "sidebar_collapsed": False,
+    "sidebar_collapsed": True,
 }
 
 DEFAULT_RANKINGS: dict[str, Any] = {

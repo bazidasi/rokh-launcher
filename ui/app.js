@@ -3,18 +3,21 @@
   "use strict";
 
   const THEMES = [
+    // Rokh neo-brutalist defaults (fork of Kestrel Launcher, MIT)
+    { id: "rokh-dark", group: "dark", name: "Rokh Dark رخ", desc: "Neo-brutalist neutral charcoal & bright red", bg: "#141414", grad: "#141414", surface: "#242424", accent: "#ff3131", text: "#f5f5f2" },
+    { id: "rokh-light", group: "light", name: "Rokh Light رخ", desc: "Neo-brutalist neutral off-white & bright red", bg: "#f4f4f2", grad: "#f4f4f2", surface: "#ffffff", accent: "#ff3131", text: "#141414" },
     // Dark (with tasteful gradients; Stealth OLED stays true black)
-    { id: "obsidian", group: "dark", name: "Obsidian", desc: "Midnight slate gradient & blue", bg: "#0c0e13", grad: "linear-gradient(145deg,#0b0e16,#131b2b)", surface: "#171d29", accent: "#58a6ff", text: "#f1f4f9" },
-    { id: "ember", group: "dark", name: "Midnight Ember", desc: "Bronze espresso gradient & gold", bg: "#110c0a", grad: "linear-gradient(145deg,#17100c,#2b1911)", surface: "#221712", accent: "#f59e0b", text: "#fbf3ec" },
-    { id: "graphite", group: "dark", name: "Graphite Studio", desc: "Brushed dark gradient & coral", bg: "#131315", grad: "linear-gradient(145deg,#18181b,#221c1d)", surface: "#202024", accent: "#f26449", text: "#f3f3f4" },
-    { id: "emerald", group: "dark", name: "Emerald Console", desc: "Deep pine gradient & jade", bg: "#0a110e", grad: "linear-gradient(145deg,#0b1713,#122b22)", surface: "#14221c", accent: "#10b981", text: "#ecfdf5" },
+    { id: "obsidian", group: "dark", name: "Obsidian", desc: "Neo-brutalist midnight slate & blue", bg: "#0c0e13", grad: "#0b0e16", surface: "#171d29", accent: "#58a6ff", text: "#f1f4f9" },
+    { id: "ember", group: "dark", name: "Midnight Ember", desc: "Neo-brutalist bronze espresso & gold", bg: "#110c0a", grad: "#17100c", surface: "#221712", accent: "#f59e0b", text: "#fbf3ec" },
+    { id: "graphite", group: "dark", name: "Graphite Studio", desc: "Neo-brutalist graphite & coral", bg: "#131315", grad: "#18181b", surface: "#202024", accent: "#f26449", text: "#f3f3f4" },
+    { id: "emerald", group: "dark", name: "Emerald Console", desc: "Neo-brutalist deep pine & jade", bg: "#0a110e", grad: "#0b1713", surface: "#14221c", accent: "#10b981", text: "#ecfdf5" },
     { id: "oled", group: "dark", name: "Stealth OLED", desc: "Pure true black & ice silver", bg: "#000000", grad: "#000000", surface: "#0d0e11", accent: "#7dd3fc", text: "#f5f7fa" },
     // Light (airy editorial gradients!)
-    { id: "arctic", group: "light", name: "Arctic Glass", desc: "Glacier mist gradient & cobalt", bg: "#eef2f8", grad: "linear-gradient(145deg,#e2ecfa,#f7fafe)", surface: "#ffffff", accent: "#2563eb", text: "#0f172a" },
-    { id: "paper", group: "light", name: "Paper & Ink", desc: "Sunlit linen gradient & clay", bg: "#f6f2ea", grad: "linear-gradient(145deg,#f8efe0,#ede2cf)", surface: "#fffdf8", accent: "#b44c30", text: "#221d17" },
-    { id: "matcha", group: "light", name: "Matcha Cream", desc: "Sage ivory gradient & forest", bg: "#eef3ec", grad: "linear-gradient(145deg,#e4efe0,#f7faf5)", surface: "#fcfffb", accent: "#2e754a", text: "#16241a" },
-    { id: "solarized", group: "light", name: "Solarized Sand", desc: "Warm parchment gradient & blue", bg: "#fdf6e3", grad: "linear-gradient(145deg,#fcf2d6,#f0e5c6)", surface: "#fffbf0", accent: "#268bd2", text: "#073642" },
-    { id: "sakura", group: "light", name: "Sakura Porcelain", desc: "Blush porcelain dawn & rose", bg: "#f8f3f6", grad: "linear-gradient(145deg,#fbeaf2,#ede8f7)", surface: "#ffffff", accent: "#b34276", text: "#2a1822" },
+    { id: "arctic", group: "light", name: "Arctic", desc: "Neo-brutalist glacier & cobalt", bg: "#eef2f8", grad: "#e2ecfa", surface: "#ffffff", accent: "#2563eb", text: "#0f172a" },
+    { id: "paper", group: "light", name: "Paper & Ink", desc: "Neo-brutalist linen & clay", bg: "#f6f2ea", grad: "#f8efe0", surface: "#fffdf8", accent: "#b44c30", text: "#221d17" },
+    { id: "matcha", group: "light", name: "Matcha Cream", desc: "Neo-brutalist sage ivory & forest", bg: "#eef3ec", grad: "#e4efe0", surface: "#fcfffb", accent: "#2e754a", text: "#16241a" },
+    { id: "solarized", group: "light", name: "Solarized Sand", desc: "Neo-brutalist parchment & blue", bg: "#fdf6e3", grad: "#fcf2d6", surface: "#fffbf0", accent: "#268bd2", text: "#073642" },
+    { id: "sakura", group: "light", name: "Sakura Porcelain", desc: "Neo-brutalist blush porcelain & rose", bg: "#f8f3f6", grad: "#fbeaf2", surface: "#ffffff", accent: "#b34276", text: "#2a1822" },
   ];
 
   const TIER_COLORS = ["#c84452", "#d96b38", "#c9972c", "#3b8f68", "#3572b0", "#6c57a3", "#b84f86", "#5e6c82"];
@@ -24,7 +27,7 @@
     const r = parseInt(m[1], 16), g = parseInt(m[2], 16), b = parseInt(m[3], 16);
     const dk = (c) => Math.max(0, Math.round(c * 0.72));
     const lt = (c) => Math.min(255, Math.round(c + (255 - c) * 0.14));
-    return `linear-gradient(145deg, rgb(${lt(r)},${lt(g)},${lt(b)}) 0%, rgb(${r},${g},${b}) 52%, rgb(${dk(r)},${dk(g)},${dk(b)}) 100%)`;
+    return `rgb(${r},${g},${b})`;
   };
 
   const DETAIL_TABS = [
@@ -242,7 +245,7 @@
   }
 
   function applyTheme(themeId) {
-    document.documentElement.setAttribute("data-theme", themeId || "obsidian");
+    document.documentElement.setAttribute("data-theme", themeId || "rokh-dark");
     state.settings.theme = themeId;
   }
 
@@ -285,7 +288,7 @@
     document.body.classList.toggle("hide-card-badges", s.show_card_badges === false);
     document.body.classList.toggle("hide-card-playtime", s.show_card_playtime === false);
     document.body.classList.toggle("keep-sidebar-detail", s.keep_sidebar_in_detail !== false);
-    document.body.classList.toggle("sb-collapsed", !!s.sidebar_collapsed);
+    document.body.classList.add("sb-collapsed"); // icon rail is the only sidebar mode
 
     const rootStyle = document.documentElement.style;
     const custom = (s.custom_accent || "").trim();
@@ -434,10 +437,6 @@
   }
 
   function hydrateChromeIcons() {
-    // Prefer custom generated kestrel_mark.png with crisp SVG fallback
-    const b = $("#brand-ico");
-    b.innerHTML = `<img src="assets/kestrel_mark.png" alt="Kestrel" style="width:24px;height:24px;border-radius:6px" onerror="this.parentElement.innerHTML=window.AG_ICONS.logo" />`;
-    $("#btn-sidebar-toggle").innerHTML = icon("sidebar");
     $("#btn-hist-back").innerHTML = icon("back");
     $("#btn-hist-fwd").innerHTML = icon("forward");
     if ($("#btn-autosort-genres")) $("#btn-autosort-genres").innerHTML = icon("sparkles");
@@ -555,15 +554,31 @@
     $("#win-max").onclick = () => toggleMaximize();
     $("#win-close").onclick = () => handleCloseRequest();
 
-    $("#btn-sidebar-toggle").onclick = () => {
-      const sb = $("#sidebar");
-      sb.classList.toggle("collapsed");
-      state.settings.sidebar_collapsed = sb.classList.contains("collapsed");
-      document.body.classList.toggle("sb-collapsed", state.settings.sidebar_collapsed);
-      state.api.update_settings({ sidebar_collapsed: state.settings.sidebar_collapsed });
-    };
-
-    if ($("#btn-brand-home")) $("#btn-brand-home").onclick = goHomeLibrary;
+    if ($("#btn-rail-home")) $("#btn-rail-home").onclick = goHomeLibrary;
+    const foldersBtn = $("#btn-folders-toggle");
+    if (foldersBtn) {
+      foldersBtn.onclick = (e) => {
+        e.stopPropagation();
+        const sb = $("#sidebar");
+        const open = sb.classList.toggle("folders-open");
+        foldersBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        foldersBtn.classList.toggle("active", open);
+      };
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest("#sidebar .sidebar-section, #btn-folders-toggle")) {
+          $("#sidebar").classList.remove("folders-open");
+          foldersBtn.setAttribute("aria-expanded", "false");
+          foldersBtn.classList.remove("active");
+        }
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          $("#sidebar").classList.remove("folders-open");
+          foldersBtn.setAttribute("aria-expanded", "false");
+          foldersBtn.classList.remove("active");
+        }
+      });
+    }
     if ($("#btn-autosort-genres")) {
       $("#btn-autosort-genres").onclick = async () => {
         const res = await state.api.auto_sort_all_genres(false);
@@ -618,7 +633,7 @@
       if (e.button === 3 || e.button === 4) { e.preventDefault(); e.stopPropagation(); }
     }, true);
 
-    $$(".nav-item").forEach((btn) => {
+    $$(".nav-item[data-view]").forEach((btn) => {
       btn.onclick = () => {
         const nextView = btn.dataset.view;
         if (state.view === nextView && $("#detail-overlay").classList.contains("hidden")) return;
@@ -735,7 +750,7 @@
 
   // ================= SIDEBAR =================
   function renderSidebar() {
-    $$(".nav-item").forEach((el) => el.classList.toggle("active", el.dataset.view === state.view));
+    $$(".nav-item[data-view]").forEach((el) => el.classList.toggle("active", el.dataset.view === state.view));
     $("#badge-library-count").textContent = state.games.length;
     $("#badge-fav-count").textContent = state.games.filter((g) => g.favorite).length;
 
@@ -761,6 +776,9 @@
     $$(".col-chip", colHost).forEach((btn) => {
       btn.onclick = () => {
         closeDetail();
+        $("#sidebar").classList.remove("folders-open");
+        const fb = $("#btn-folders-toggle");
+        if (fb) { fb.setAttribute("aria-expanded", "false"); fb.classList.remove("active"); }
         state.view = `collection:${btn.dataset.col}`;
         renderSidebar();
         renderMain();
@@ -790,7 +808,7 @@
       $("#sidebar-hw").innerHTML = `<strong title="${esc(g.name || "")}">${esc(g.name || "Detecting GPU…")}</strong><span>${g.vram_gb ? `${g.vram_gb} GB VRAM · ` : ""}${Math.round(state.hardware.ram_gb || 0)} GB RAM</span>`;
     }
     const verEl = $("#sidebar-ver");
-    if (verEl) verEl.textContent = `Kestrel v${state.appVersion}`;
+    if (verEl) verEl.textContent = `Rokh رخ v${state.appVersion}`;
   }
 
   function openEditFolderModal(colName) {
@@ -1189,11 +1207,11 @@
       host.innerHTML = `
         <div class="empty-hero view-enter">
           <div class="empty-hero-art">
-            <img src="assets/kestrel_banner.png" alt="Kestrel" onerror="this.style.display='none'" />
+            <img src="assets/rokh_banner.png" alt="Rokh" onerror="this.style.display='none'" />
           </div>
           <div class="empty-hero-body">
             <div class="empty-hero-icon">
-              <img src="assets/kestrel_mark.png" alt="Kestrel" style="border-radius:12px" onerror="this.parentElement.innerHTML=window.AG_ICONS.logo" />
+              <img src="assets/rokh_mark.png" alt="Rokh" style="border-radius:4px" onerror="this.parentElement.innerHTML=window.AG_ICONS.logo" />
             </div>
             <h2>Zero-friction DRM-free gaming.</h2>
             <p>Scan your games folder to auto-detect executables, fetch cover art & genres, back up saves (including <code>Users\\Public\\Documents</code>), tune Unreal Engine, manage OptiScaler / DLSS 5, kill Chromatic Aberration, browse NVIDIA/Captures media, and build Tier Lists & Top 10s.</p>
@@ -2001,7 +2019,7 @@
               ` : `<p class="muted mt-1" style="font-size:11.5px">No desktop cloud folders auto-detected. Install Google Drive for Desktop or click Browse above.</p>`}
             </div>
           ` : `
-            <div class="notice notice-info mb-2">${icon("info")}<div>Direct Google Drive API uses OAuth 2.0 PKCE with least-privilege <code>drive.file</code> scope (Kestrel only accesses its own <code>Kestrel Launcher Sync</code> folder). Paste your Google Cloud Desktop OAuth Client ID or import <code>client_secret.json</code>.</div></div>
+            <div class="notice notice-info mb-2">${icon("info")}<div>Direct Google Drive API uses OAuth 2.0 PKCE with least-privilege <code>drive.file</code> scope (Rokh only accesses its own <code>Kestrel Launcher Sync</code> folder). Paste your Google Cloud Desktop OAuth Client ID or import <code>client_secret.json</code>.</div></div>
             <div class="field-grid">
               <div class="field"><label>Google OAuth Client ID</label><input id="cs-gd-cid" class="input mono" placeholder="xxxxx.apps.googleusercontent.com" value="${esc(cc.gdrive_client_id || "")}" /></div>
               <div class="field"><label>Client Secret (Optional for Desktop)</label><input id="cs-gd-sec" type="password" class="input mono" placeholder="Optional" value="${esc(cc.gdrive_client_secret || "")}" /></div>
@@ -2314,7 +2332,7 @@
     vp.innerHTML = `
       <div class="view-enter">
         <div class="editorial-banner">
-          <div class="editorial-banner-img" style="background-image:url('assets/kestrel_banner.png')"></div>
+          <div class="editorial-banner-img" style="background-image:url('assets/rokh_banner.png')"></div>
           <div class="editorial-banner-scrim"></div>
           <div class="editorial-banner-content">
             <h2>DLSS Vault & OptiScaler Hub</h2>
@@ -2759,10 +2777,10 @@
         <div class="panel">
           <div class="about-ver-row">
             <div class="row-inline" style="gap:12px">
-              <div class="brand-ico" style="width:36px;height:36px"><img src="assets/kestrel_mark.png" alt="Kestrel" style="width:36px;height:36px;border-radius:10px" onerror="this.parentElement.innerHTML=window.AG_ICONS.logo" /></div>
+              <div class="brand-ico" style="width:36px;height:36px"><img src="assets/rokh_mark.png" alt="Rokh" style="width:36px;height:36px;border-radius:4px" onerror="this.parentElement.innerHTML=window.AG_ICONS.logo" /></div>
               <div>
-                <strong style="font-size:14.5px;display:block">Kestrel Launcher</strong>
-                <span class="muted" style="font-size:12px">Fast local DRM-free game launcher, save backup vault &amp; PC tuning suite.</span>
+                <strong style="font-size:14.5px;display:block">Rokh رخ Launcher</strong>
+                <span class="muted" style="font-size:12px">Fast local DRM-free game launcher, save backup vault &amp; PC tuning suite. Fork of Kestrel Launcher (MIT).</span>
               </div>
             </div>
             <span class="pill pill-accent mono" style="font-size:12px">Version ${esc(state.appVersion)}</span>
@@ -3632,7 +3650,7 @@
                     <span class="grade-badge ${a.grade}">${esc(a.grade)} · +${a.points}</span>
                     ${a.global_percent !== null && a.global_percent !== undefined ? `<span class="ach-rarity">${esc(a.rarity_label)} ${Number(a.global_percent).toFixed(1)}%</span>` : ""}
                     ${isManual
-                      ? `<span class="ach-manual-pill" title="Unlocked manually in Kestrel">Manual</span>`
+                      ? `<span class="ach-manual-pill" title="Unlocked manually in Rokh">Manual</span>`
                       : (a.unlock_source ? `<span class="pill pill-success" style="font-size:10px;padding:1px 6px">${esc(a.unlock_source)}</span>` : "")}
                   </div>
                   ${a.unlocked && a.unlocked_at ? `<span class="ach-date">${isManual ? "Marked" : "Earned"} ${fmtDate(a.unlocked_at)}</span>` : ""}
@@ -4533,7 +4551,7 @@
     let step = 0;
     const draft = {
       ui_mode: state.settings.ui_mode || "detailed",
-      theme: state.settings.theme || "obsidian",
+      theme: state.settings.theme || "rokh-dark",
       roundness: state.settings.roundness || "balanced",
       motion: state.settings.motion || "full",
       auto_backup_on_launch: state.settings.auto_backup_on_launch !== false,
@@ -4559,7 +4577,7 @@
       closeWizard();
       renderSidebar();
       renderMain({ skipHistory: true });
-      toast(isRerun ? "Preferences updated!" : "Welcome to Kestrel Launcher!", "success");
+      toast(isRerun ? "Preferences updated!" : "Welcome to Rokh Launcher!", "success");
       if (scanAfter) runLibraryScanModal();
     };
 
@@ -4567,7 +4585,7 @@
       let bodyHtml = "";
       if (step === 0) {
         bodyHtml = `
-          <h3 style="margin:0 0 4px;font-size:16px">How would you like Kestrel to feel?</h3>
+          <h3 style="margin:0 0 4px;font-size:16px">How would you like Rokh to feel?</h3>
           <p class="dim" style="margin:0 0 12px;font-size:12.5px">You can toggle this anytime from the top titlebar.</p>
           <div class="ob-mode-grid">
             <button type="button" class="ob-mode-card ${draft.ui_mode === "simple" ? "active" : ""}" data-ob-mode="simple">
@@ -4646,9 +4664,9 @@
         <div class="onboarding-card">
           <div class="ob-head">
             <div class="ob-brand">
-              <img src="assets/kestrel_mark.png" alt="Kestrel" onerror="this.style.display='none'" />
+              <img src="assets/rokh_mark.png" alt="Rokh" onerror="this.style.display='none'" />
               <div>
-                <h2>Welcome to Kestrel</h2>
+                <h2>Welcome to Rokh رخ</h2>
                 <p>Personalize your launcher · v${esc(state.appVersion)}</p>
               </div>
             </div>
@@ -4664,7 +4682,7 @@
             <div class="row-inline">
               ${step < 2
                 ? `<button type="button" class="btn btn-primary" id="ob-next">Continue ${icon("forward")}</button>`
-                : `${!state.games.length ? `<button type="button" class="btn btn-secondary" id="ob-finish-scan">${icon("folder")} Finish &amp; Scan Games</button>` : ""}<button type="button" class="btn btn-primary" id="ob-finish">${icon("check")} Start Using Kestrel</button>`}
+                : `${!state.games.length ? `<button type="button" class="btn btn-secondary" id="ob-finish-scan">${icon("folder")} Finish &amp; Scan Games</button>` : ""}<button type="button" class="btn btn-primary" id="ob-finish">${icon("check")} Start Using Rokh</button>`}
             </div>
           </div>
         </div>
@@ -4727,8 +4745,8 @@
         </div>
         <div class="mt-2">
           <div class="hw-score-row"><strong>GPU (Raster)</strong><div class="hw-bar"><div class="hw-bar-fill" style="width:${barW(res.gpu?.score)}%"></div></div><span class="mono muted">${res.gpu?.grade} · ${res.gpu?.score}</span></div>
-          ${res.rt ? `<div class="hw-score-row" title="${esc(res.rt.note || "")}"><strong>Ray Tracing</strong><div class="hw-bar"><div class="hw-bar-fill" style="width:${barW(res.rt.score)}%;background:linear-gradient(90deg,var(--accent),#38bdf8)"></div></div><span class="mono muted">${res.rt.grade} · ${res.rt.score}</span></div>` : ""}
-          ${res.pt ? `<div class="hw-score-row" title="${esc(res.pt.note || "")}"><strong>Path Tracing</strong><div class="hw-bar"><div class="hw-bar-fill" style="width:${barW(res.pt.score)}%;background:linear-gradient(90deg,#a855f7,var(--accent))"></div></div><span class="mono muted">${res.pt.grade} · ${res.pt.score}</span></div>` : ""}
+          ${res.rt ? `<div class="hw-score-row" title="${esc(res.rt.note || "")}"><strong>Ray Tracing</strong><div class="hw-bar"><div class="hw-bar-fill" style="width:${barW(res.rt.score)}%;background:var(--accent)"></div></div><span class="mono muted">${res.rt.grade} · ${res.rt.score}</span></div>` : ""}
+          ${res.pt ? `<div class="hw-score-row" title="${esc(res.pt.note || "")}"><strong>Path Tracing</strong><div class="hw-bar"><div class="hw-bar-fill" style="width:${barW(res.pt.score)}%;background:var(--accent)"></div></div><span class="mono muted">${res.pt.grade} · ${res.pt.score}</span></div>` : ""}
           <div class="hw-score-row"><strong>CPU</strong><div class="hw-bar"><div class="hw-bar-fill" style="width:${barW(res.cpu?.score)}%"></div></div><span class="mono muted">${res.cpu?.grade} · ${res.cpu?.score}</span></div>
           <div class="hw-score-row"><strong>RAM</strong><div class="hw-bar"><div class="hw-bar-fill" style="width:${barW(res.ram?.score)}%"></div></div><span class="mono muted">${res.ram?.grade} · ${res.ram?.gb} GB</span></div>
         </div>
@@ -5249,8 +5267,8 @@
     openModal(`
       <div class="panel-head">
         <div>
-          <h3 class="panel-title">${icon("close")} Close Kestrel Launcher?</h3>
-          <p class="panel-desc">Choose whether to keep Kestrel tucked in the hidden taskbar tray or exit completely.</p>
+          <h3 class="panel-title">${icon("close")} Close Rokh Launcher?</h3>
+          <p class="panel-desc">Choose whether to keep Rokh tucked in the hidden taskbar tray or exit completely.</p>
         </div>
         <button class="tb-icon-btn" onclick="window.__closeModal()">${icon("close")}</button>
       </div>
@@ -5488,10 +5506,8 @@
       if (window.KESTREL_I18N) {
         window.KESTREL_I18N.setLanguage(state.settings.language || "en");
       }
-      if (state.settings.sidebar_collapsed) {
-        $("#sidebar").classList.add("collapsed");
-        document.body.classList.add("sb-collapsed");
-      }
+      $("#sidebar").classList.add("collapsed");
+      document.body.classList.add("sb-collapsed");
       applyAppearance();
       applyUiMode(state.settings.ui_mode || "detailed", false);
 

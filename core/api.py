@@ -157,8 +157,10 @@ if os.name == "nt":
     _dwmapi.DwmSetWindowAttribute.argtypes = [wintypes.HWND, wintypes.DWORD, ctypes.c_void_p, wintypes.DWORD]
     _dwmapi.DwmSetWindowAttribute.restype = ctypes.c_long
 
-LIGHT_THEMES = {"arctic", "paper", "matcha", "solarized", "sakura"}
+LIGHT_THEMES = {"rokh-light", "arctic", "paper", "matcha", "solarized", "sakura"}
 THEME_BG_HEX = {
+    "rokh-dark": "#141414",
+    "rokh-light": "#f4f4f2",
     "obsidian": "#0c0e13",
     "ember": "#110c0a",
     "graphite": "#131315",
@@ -370,8 +372,8 @@ class LauncherAPI:
         hwnd = self._hwnd()
         _set_corner_pref(hwnd, rounded=True)
         settings = self._storage.get_settings()
-        self._apply_theme_chrome(settings.get("theme", "obsidian"))
-        ico_path = Path(__file__).resolve().parent.parent / "ui" / "assets" / "kestrel.ico"
+        self._apply_theme_chrome(settings.get("theme", "rokh-dark"))
+        ico_path = Path(__file__).resolve().parent.parent / "ui" / "assets" / "rokh.ico"
         if ico_path.is_file() and self._window and getattr(self._window, "native", None):
             try:
                 from System import Action
@@ -630,7 +632,7 @@ class LauncherAPI:
                 if getattr(self, "_tray_icon", None) is not None:
                     return
                 ni = WinForms.NotifyIcon()
-                ico_path = APP_ROOT / "ui" / "assets" / "kestrel.ico"
+                ico_path = APP_ROOT / "ui" / "assets" / "rokh.ico"
                 try:
                     ni.Icon = Drawing.Icon(str(ico_path)) if ico_path.is_file() else Drawing.SystemIcons.Application
                 except Exception:

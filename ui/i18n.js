@@ -309,8 +309,8 @@
     "Effortless (Ultra / High-Hz)": "فوق‌العاده (اولترا / نرخ بالا)",
 
     // ---- Onboarding Wizard ----
-    "Welcome to Kestrel": "به کسترل خوش آمدید",
-    "How would you like Kestrel to feel?": "دوست دارید کسترل چگونه نمایش داده شود؟",
+    "Welcome to Rokh رخ": "به رخ خوش آمدید",
+    "How would you like Rokh to feel?": "دوست دارید رخ چگونه نمایش داده شود؟",
     "Pick your theme": "پوسته مورد علاقه خود را انتخاب کنید",
     "Quick defaults": "تنظیمات اولیه سریع",
     "Next": "بعدی",
@@ -392,10 +392,10 @@
     "Delete": "حذف",
 
     // ---- Close Dialog & Bug Report ----
-    "Close Kestrel Launcher?": "بستن لانچر کسترل؟",
+    "Close Rokh Launcher?": "بستن لانچر رخ؟",
     "Minimize to Tray": "انتقال به سینی سیستم",
     "Exit Completely": "خروج کامل",
-    "Choose whether to keep Kestrel tucked in the hidden taskbar tray or exit completely.": "انتخاب کنید کسترل در سینی مخفی نوار وظیفه باقی بماند یا کاملاً بسته شود.",
+    "Choose whether to keep Rokh tucked in the hidden taskbar tray or exit completely.": "انتخاب کنید رخ در سینی مخفی نوار وظیفه باقی بماند یا کاملاً بسته شود.",
     "Remember my choice": "انتخاب من را به خاطر بسپار",
     "Bug Report & Feedback": "گزارش خطا و بازخورد",
     "Type": "نوع",

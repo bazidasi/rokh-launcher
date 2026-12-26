@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="ui/assets/kestrel_banner.png" alt="Kestrel Launcher" width="100%" />
+  <img src="ui/assets/rokh_banner.png" alt="Rokh Launcher" width="100%" />
 </p>
 
 <h1 align="center">Kestrel Launcher</h1>
