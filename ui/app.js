@@ -4,8 +4,8 @@
 
   const THEMES = [
     // Rokh neo-brutalist defaults (fork of Kestrel Launcher, MIT)
-    { id: "rokh-dark", group: "dark", name: "Rokh Dark رخ", desc: "Neo-brutalist plum ink, cream & amber", bg: "#17102b", grad: "#17102b", surface: "#241743", accent: "#ffb703", text: "#fff6e5" },
-    { id: "rokh-light", group: "light", name: "Rokh Light رخ", desc: "Neo-brutalist cream, ink & amber", bg: "#fff6e5", grad: "#fff6e5", surface: "#ffffff", accent: "#ffb703", text: "#111111" },
+    { id: "rokh-dark", group: "dark", name: "Rokh Dark رخ", desc: "Neo-brutalist neutral charcoal & bright red", bg: "#141414", grad: "#141414", surface: "#242424", accent: "#ff3131", text: "#f5f5f2" },
+    { id: "rokh-light", group: "light", name: "Rokh Light رخ", desc: "Neo-brutalist neutral off-white & bright red", bg: "#f4f4f2", grad: "#f4f4f2", surface: "#ffffff", accent: "#ff3131", text: "#141414" },
     // Dark (with tasteful gradients; Stealth OLED stays true black)
     { id: "obsidian", group: "dark", name: "Obsidian", desc: "Midnight slate gradient & blue", bg: "#0c0e13", grad: "linear-gradient(145deg,#0b0e16,#131b2b)", surface: "#171d29", accent: "#58a6ff", text: "#f1f4f9" },
     { id: "ember", group: "dark", name: "Midnight Ember", desc: "Bronze espresso gradient & gold", bg: "#110c0a", grad: "linear-gradient(145deg,#17100c,#2b1911)", surface: "#221712", accent: "#f59e0b", text: "#fbf3ec" },

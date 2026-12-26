@@ -157,10 +157,10 @@ if os.name == "nt":
     _dwmapi.DwmSetWindowAttribute.argtypes = [wintypes.HWND, wintypes.DWORD, ctypes.c_void_p, wintypes.DWORD]
     _dwmapi.DwmSetWindowAttribute.restype = ctypes.c_long
 
-LIGHT_THEMES = {"arctic", "paper", "matcha", "solarized", "sakura"}
+LIGHT_THEMES = {"rokh-light", "arctic", "paper", "matcha", "solarized", "sakura"}
 THEME_BG_HEX = {
-    "rokh-dark": "#17102b",
-    "rokh-light": "#fff6e5",
+    "rokh-dark": "#141414",
+    "rokh-light": "#f4f4f2",
     "obsidian": "#0c0e13",
     "ember": "#110c0a",
     "graphite": "#131315",
