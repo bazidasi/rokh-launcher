@@ -288,7 +288,7 @@
     document.body.classList.toggle("hide-card-badges", s.show_card_badges === false);
     document.body.classList.toggle("hide-card-playtime", s.show_card_playtime === false);
     document.body.classList.toggle("keep-sidebar-detail", s.keep_sidebar_in_detail !== false);
-    document.body.classList.toggle("sb-collapsed", !!s.sidebar_collapsed);
+    document.body.classList.add("sb-collapsed"); // icon rail is the only sidebar mode
 
     const rootStyle = document.documentElement.style;
     const custom = (s.custom_accent || "").trim();
@@ -437,10 +437,6 @@
   }
 
   function hydrateChromeIcons() {
-    // Prefer custom generated kestrel_mark.png with crisp SVG fallback
-    const b = $("#brand-ico");
-    b.textContent = "رخ"; b.setAttribute("aria-label", "Rokh");
-    $("#btn-sidebar-toggle").innerHTML = icon("sidebar");
     $("#btn-hist-back").innerHTML = icon("back");
     $("#btn-hist-fwd").innerHTML = icon("forward");
     if ($("#btn-autosort-genres")) $("#btn-autosort-genres").innerHTML = icon("sparkles");
@@ -558,15 +554,6 @@
     $("#win-max").onclick = () => toggleMaximize();
     $("#win-close").onclick = () => handleCloseRequest();
 
-    $("#btn-sidebar-toggle").onclick = () => {
-      const sb = $("#sidebar");
-      sb.classList.toggle("collapsed");
-      state.settings.sidebar_collapsed = sb.classList.contains("collapsed");
-      document.body.classList.toggle("sb-collapsed", state.settings.sidebar_collapsed);
-      state.api.update_settings({ sidebar_collapsed: state.settings.sidebar_collapsed });
-    };
-
-    if ($("#btn-brand-home")) $("#btn-brand-home").onclick = goHomeLibrary;
     if ($("#btn-rail-home")) $("#btn-rail-home").onclick = goHomeLibrary;
     const foldersBtn = $("#btn-folders-toggle");
     if (foldersBtn) {
@@ -5519,13 +5506,8 @@
       if (window.KESTREL_I18N) {
         window.KESTREL_I18N.setLanguage(state.settings.language || "en");
       }
-      if (state.settings.sidebar_collapsed === false) {
-        $("#sidebar").classList.remove("collapsed");
-        document.body.classList.remove("sb-collapsed");
-      } else {
-        $("#sidebar").classList.add("collapsed");
-        document.body.classList.add("sb-collapsed");
-      }
+      $("#sidebar").classList.add("collapsed");
+      document.body.classList.add("sb-collapsed");
       applyAppearance();
       applyUiMode(state.settings.ui_mode || "detailed", false);
 

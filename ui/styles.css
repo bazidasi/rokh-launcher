@@ -2368,7 +2368,6 @@ table td { border-bottom: 1px solid var(--rokh-ink); }
 :root { --sidebar-w: 72px; --rail-btn: 44px; }
 .sidebar { position: relative; z-index: 60; overflow: visible; }
 .sidebar.collapsed { width: var(--sidebar-w); padding: 12px 0 10px; align-items: center; }
-.sidebar:not(.collapsed) { width: 234px; }
 
 .rail-brand {
   width: 46px; height: 46px; flex-shrink: 0;
@@ -2382,7 +2381,6 @@ table td { border-bottom: 1px solid var(--rokh-ink); }
 }
 .rail-brand:hover { transform: translate(-1px,-1px); box-shadow: 5px 5px 0 var(--rokh-ink); }
 .rail-brand:active { transform: translate(3px,3px); box-shadow: 1px 1px 0 var(--rokh-ink); }
-.sidebar:not(.collapsed) .rail-brand { margin-inline: 10px; }
 
 .sidebar.collapsed .nav-group { align-items: center; gap: 6px; width: 100%; }
 .sidebar.collapsed .nav-item {
@@ -2446,16 +2444,8 @@ html[dir="rtl"] .sidebar.collapsed .sidebar-section { transform: translateX(6px)
 .sidebar.collapsed.folders-open .sidebar-section {
   opacity: 1; pointer-events: auto; transform: translateX(0);
 }
-.sidebar:not(.collapsed) .rail-folders-btn { display: none; }
-.sidebar:not(.collapsed) .sidebar-section { position: static; opacity: 1; pointer-events: auto; }
-
-/* Expanded mode keeps the classic labeled sidebar */
-.sidebar:not(.collapsed) .nav-item { width: auto; height: auto; }
-.sidebar:not(.collapsed) .nav-label { position: static; opacity: 1; }
 body.keep-sidebar-detail .detail-overlay { left: var(--sidebar-w); }
-body.keep-sidebar-detail:not(.sb-collapsed) .detail-overlay { left: 234px; }
 html[dir="rtl"] body.keep-sidebar-detail .detail-overlay { left: 0; right: var(--sidebar-w); }
-html[dir="rtl"] body.keep-sidebar-detail:not(.sb-collapsed) .detail-overlay { right: 234px; }
 @media (max-width: 900px) {
   body.keep-sidebar-detail .detail-overlay,
   html[dir="rtl"] body.keep-sidebar-detail .detail-overlay { left: 0; right: 0; }
