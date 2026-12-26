@@ -1207,11 +1207,11 @@
       host.innerHTML = `
         <div class="empty-hero view-enter">
           <div class="empty-hero-art">
-            <img src="assets/kestrel_banner.png" alt="Rokh" onerror="this.style.display='none'" />
+            <img src="assets/rokh_banner.png" alt="Rokh" onerror="this.style.display='none'" />
           </div>
           <div class="empty-hero-body">
             <div class="empty-hero-icon">
-              <img src="assets/kestrel_mark.png" alt="Rokh" style="border-radius:4px" onerror="this.parentElement.innerHTML=window.AG_ICONS.logo" />
+              <img src="assets/rokh_mark.png" alt="Rokh" style="border-radius:4px" onerror="this.parentElement.innerHTML=window.AG_ICONS.logo" />
             </div>
             <h2>Zero-friction DRM-free gaming.</h2>
             <p>Scan your games folder to auto-detect executables, fetch cover art & genres, back up saves (including <code>Users\\Public\\Documents</code>), tune Unreal Engine, manage OptiScaler / DLSS 5, kill Chromatic Aberration, browse NVIDIA/Captures media, and build Tier Lists & Top 10s.</p>
@@ -2332,7 +2332,7 @@
     vp.innerHTML = `
       <div class="view-enter">
         <div class="editorial-banner">
-          <div class="editorial-banner-img" style="background-image:url('assets/kestrel_banner.png')"></div>
+          <div class="editorial-banner-img" style="background-image:url('assets/rokh_banner.png')"></div>
           <div class="editorial-banner-scrim"></div>
           <div class="editorial-banner-content">
             <h2>DLSS Vault & OptiScaler Hub</h2>
@@ -2777,7 +2777,7 @@
         <div class="panel">
           <div class="about-ver-row">
             <div class="row-inline" style="gap:12px">
-              <div class="brand-ico" style="width:36px;height:36px"><img src="assets/kestrel_mark.png" alt="Rokh" style="width:36px;height:36px;border-radius:4px" onerror="this.parentElement.innerHTML=window.AG_ICONS.logo" /></div>
+              <div class="brand-ico" style="width:36px;height:36px"><img src="assets/rokh_mark.png" alt="Rokh" style="width:36px;height:36px;border-radius:4px" onerror="this.parentElement.innerHTML=window.AG_ICONS.logo" /></div>
               <div>
                 <strong style="font-size:14.5px;display:block">Rokh رخ Launcher</strong>
                 <span class="muted" style="font-size:12px">Fast local DRM-free game launcher, save backup vault &amp; PC tuning suite. Fork of Kestrel Launcher (MIT).</span>
@@ -4664,7 +4664,7 @@
         <div class="onboarding-card">
           <div class="ob-head">
             <div class="ob-brand">
-              <img src="assets/kestrel_mark.png" alt="Rokh" onerror="this.style.display='none'" />
+              <img src="assets/rokh_mark.png" alt="Rokh" onerror="this.style.display='none'" />
               <div>
                 <h2>Welcome to Rokh رخ</h2>
                 <p>Personalize your launcher · v${esc(state.appVersion)}</p>
