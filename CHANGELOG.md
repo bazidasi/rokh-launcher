@@ -1,5 +1,14 @@
 # Changelog
 
+## Rokh رخ v1.0.0 — Neo-brutalist UI
+
+Fork of Kestrel Launcher (praetor-git, MIT), rebranded as Rokh.
+
+- Neo-brutalist UI across all 12 themes and components
+- Rokh Dark / Rokh Light default themes, neutral backgrounds, bright red primary
+- Muse-style icon rail sidebar with tooltips and folders flyout, clean header
+- New Rokh logo and Windows icon
+
 ## v1.2.0 — Improved Cover Art, Bundled Vazirmatn Persian Font, HLTB Tracking & Debloated Build
 
 ### Fixed & Improved

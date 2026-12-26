@@ -44,7 +44,7 @@
 
   const state = {
     api: null,
-    appVersion: "1.2.0",
+    appVersion: "1.0.0",
     repoSlug: "praetor-git/kestrel-launcher",
     repoUrl: "https://github.com/praetor-git/kestrel-launcher",
     settings: {},
@@ -5488,7 +5488,7 @@
     try {
       state.api = await waitForApi();
       const boot = await state.api.get_bootstrap();
-      state.appVersion = boot.app_version || "1.2.0";
+      state.appVersion = boot.app_version || "1.0.0";
       state.repoSlug = boot.repo_slug || state.repoSlug;
       state.repoUrl = boot.repo_url || state.repoUrl;
       state.settings = boot.settings || {};
