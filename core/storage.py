@@ -154,7 +154,7 @@ DEFAULT_SETTINGS: dict[str, Any] = {
         "maximized": False,
     },
     "sort_by": "last_played",  # title | last_played | playtime | added
-    "sidebar_collapsed": False,
+    "sidebar_collapsed": True,
 }
 
 DEFAULT_RANKINGS: dict[str, Any] = {

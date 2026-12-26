@@ -63,48 +63,49 @@
     <!-- Main Body -->
     <div class="app-body">
       <!-- Navigation Sidebar -->
-      <aside id="sidebar" class="sidebar">
-        <nav class="nav-group">
-          <button class="nav-item active" data-view="library">
+      <aside id="sidebar" class="sidebar collapsed" aria-label="Primary">
+        <button id="btn-rail-home" class="rail-brand" title="Rokh رخ — Library" aria-label="Rokh library"><span>رخ</span></button>
+        <nav class="nav-group" aria-label="Views">
+          <button class="nav-item active" data-view="library" aria-label="Library">
             <span class="nav-ico" data-icon="grid"></span>
             <span class="nav-label">Library</span>
             <span id="badge-library-count" class="nav-badge">0</span>
           </button>
-          <button class="nav-item" data-view="favorites">
+          <button class="nav-item" data-view="favorites" aria-label="Favorites">
             <span class="nav-ico" data-icon="heart"></span>
             <span class="nav-label">Favorites</span>
             <span id="badge-fav-count" class="nav-badge">0</span>
           </button>
-          <button class="nav-item" data-view="trophies">
+          <button class="nav-item" data-view="trophies" aria-label="Trophies">
             <span class="nav-ico" data-icon="trophy"></span>
             <span class="nav-label">Trophies</span>
             <span id="badge-trophy-lvl" class="nav-badge">Lv.1</span>
           </button>
-          <button class="nav-item" data-view="rankings">
+          <button class="nav-item" data-view="rankings" aria-label="Tier List & Top 10">
             <span class="nav-ico" data-icon="crown"></span>
             <span class="nav-label">Tier List & Top 10</span>
           </button>
-          <button class="nav-item" data-view="backups">
+          <button class="nav-item" data-view="backups" aria-label="Backups & Cloud">
             <span class="nav-ico" data-icon="shield"></span>
             <span class="nav-label">Backups &amp; Cloud</span>
           </button>
-          <button class="nav-item" data-view="stats">
+          <button class="nav-item" data-view="stats" aria-label="Stats & History">
             <span class="nav-ico" data-icon="chart"></span>
             <span class="nav-label">Stats & History</span>
           </button>
-          <button class="nav-item" data-view="perf">
+          <button class="nav-item" data-view="perf" aria-label="Can I Run It?">
             <span class="nav-ico" data-icon="cpu"></span>
             <span class="nav-label">Can I Run It?</span>
           </button>
-          <button class="nav-item" data-view="vault">
+          <button class="nav-item" data-view="vault" aria-label="DLL & OptiScaler">
             <span class="nav-ico" data-icon="vault"></span>
             <span class="nav-label">DLL & OptiScaler</span>
           </button>
-          <button class="nav-item" data-view="settings">
-            <span class="nav-ico" data-icon="settings"></span>
-            <span class="nav-label">Settings</span>
-          </button>
         </nav>
+        <button id="btn-folders-toggle" class="nav-item rail-folders-btn" aria-label="Genres & Folders" aria-expanded="false" aria-haspopup="true">
+          <span class="nav-ico" data-icon="folder"></span>
+          <span class="nav-label">Genres &amp; Folders</span>
+        </button>
 
         <div class="sidebar-divider"></div>
 
@@ -119,6 +120,13 @@
           <div id="collections-list" class="collections-list"></div>
         </div>
 
+        <div class="rail-spacer"></div>
+        <nav class="nav-group nav-group-bottom" aria-label="System">
+          <button class="nav-item" data-view="settings" aria-label="Settings">
+            <span class="nav-ico" data-icon="settings"></span>
+            <span class="nav-label">Settings</span>
+          </button>
+        </nav>
         <div class="sidebar-footer">
           <div id="sidebar-hw" class="hw-mini"></div>
           <div id="sidebar-ver" class="ver-mini"></div>

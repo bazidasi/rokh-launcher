@@ -2359,3 +2359,104 @@ table td { border-bottom: 1px solid var(--rokh-ink); }
 .editorial-banner-scrim { display: none; }
 .editorial-banner-content { color: var(--text); }
 .editorial-banner-content p { color: var(--text-dim); }
+
+/* ================= ICON RAIL SIDEBAR (Muse-style) =================
+   Narrow quiet rail: chunky رخ mark on top, stacked rounded-square
+   icon buttons, labels as hover/focus tooltips, settings pinned to
+   the bottom, genre folders in a flyout panel. Neo-brutalist skin:
+   thick ink borders + hard shadows on hover/active, red primary. */
+:root { --sidebar-w: 72px; --rail-btn: 44px; }
+.sidebar { position: relative; z-index: 60; overflow: visible; }
+.sidebar.collapsed { width: var(--sidebar-w); padding: 12px 0 10px; align-items: center; }
+.sidebar:not(.collapsed) { width: 234px; }
+
+.rail-brand {
+  width: 46px; height: 46px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--accent); color: var(--accent-contrast);
+  border: 3px solid var(--rokh-ink); border-radius: 10px;
+  box-shadow: 4px 4px 0 var(--rokh-ink);
+  font-family: "Vazirmatn", sans-serif; font-weight: 900; font-size: 19px; line-height: 1;
+  margin: 2px auto 14px; cursor: pointer;
+  transition: transform 120ms cubic-bezier(0.16,1,0.3,1), box-shadow 120ms cubic-bezier(0.16,1,0.3,1);
+}
+.rail-brand:hover { transform: translate(-1px,-1px); box-shadow: 5px 5px 0 var(--rokh-ink); }
+.rail-brand:active { transform: translate(3px,3px); box-shadow: 1px 1px 0 var(--rokh-ink); }
+.sidebar:not(.collapsed) .rail-brand { margin-inline: 10px; }
+
+.sidebar.collapsed .nav-group { align-items: center; gap: 6px; width: 100%; }
+.sidebar.collapsed .nav-item {
+  width: var(--rail-btn); height: var(--rail-btn);
+  padding: 0; justify-content: center; border-radius: 10px;
+  color: var(--text-dim);
+}
+.sidebar.collapsed .nav-item .nav-ico .ico,
+.sidebar.collapsed .nav-item .nav-ico svg { width: 21px; height: 21px; }
+.sidebar.collapsed .nav-item:hover {
+  border-color: var(--rokh-ink); background: var(--bg-surface-solid); color: var(--text);
+  transform: translate(-1px,-1px); box-shadow: 3px 3px 0 var(--rokh-ink);
+}
+.sidebar.collapsed .nav-item.active {
+  background: var(--accent); color: var(--accent-contrast);
+  border-color: var(--rokh-ink); box-shadow: 3px 3px 0 var(--rokh-ink);
+}
+/* Label becomes a tooltip chip beside the rail */
+.sidebar.collapsed .nav-label {
+  position: absolute; top: 50%; inset-inline-start: calc(100% + 16px);
+  transform: translateY(-50%) translateX(-4px);
+  background: var(--bg-surface-solid); color: var(--text);
+  border: 2px solid var(--rokh-ink); border-radius: 6px;
+  box-shadow: 3px 3px 0 var(--rokh-ink);
+  padding: 5px 10px; width: auto; height: auto; margin: 0; overflow: visible; font-size: 12.5px; font-weight: 800; white-space: nowrap;
+  opacity: 0; pointer-events: none; z-index: 80;
+  transition: opacity 120ms ease, transform 140ms cubic-bezier(0.16,1,0.3,1);
+}
+html[dir="rtl"] .sidebar.collapsed .nav-label { transform: translateY(-50%) translateX(4px); }
+.sidebar.collapsed .nav-item:hover .nav-label,
+.sidebar.collapsed .nav-item:focus-visible .nav-label {
+  opacity: 1; transform: translateY(-50%) translateX(0);
+}
+/* Count badge shrinks to a corner bubble on the rail */
+.sidebar.collapsed .nav-badge {
+  position: absolute; top: -7px; inset-inline-end: -9px; margin: 0;
+  min-width: 19px; width: auto; height: 19px; overflow: visible; padding: 0 4px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 10px; border-radius: 6px; z-index: 2;
+}
+.sidebar.collapsed .rail-folders-btn { margin-top: 6px; }
+.rail-spacer { flex: 1; }
+.sidebar.collapsed .sidebar-divider { display: none; }
+.sidebar.collapsed .sidebar-footer {
+  border-top: none; padding-top: 6px; text-align: center; width: 100%;
+}
+.sidebar.collapsed .hw-mini { display: none; }
+.sidebar.collapsed .ver-mini { font-size: 9px; font-weight: 800; color: var(--text-muted); writing-mode: horizontal-tb; }
+
+/* Genre folders flyout panel */
+.sidebar.collapsed .sidebar-section {
+  position: absolute; top: 74px; inset-inline-start: calc(100% + 12px);
+  width: 248px; height: auto; max-height: min(70vh, 560px); margin: 0; overflow: visible;
+  background: var(--bg-elev); border: 3px solid var(--rokh-ink); border-radius: 8px;
+  box-shadow: 7px 7px 0 var(--rokh-ink);
+  padding: 12px 10px; z-index: 75;
+  opacity: 0; pointer-events: none; transform: translateX(-6px);
+  transition: opacity 140ms ease, transform 160ms cubic-bezier(0.16,1,0.3,1);
+}
+html[dir="rtl"] .sidebar.collapsed .sidebar-section { transform: translateX(6px); }
+.sidebar.collapsed.folders-open .sidebar-section {
+  opacity: 1; pointer-events: auto; transform: translateX(0);
+}
+.sidebar:not(.collapsed) .rail-folders-btn { display: none; }
+.sidebar:not(.collapsed) .sidebar-section { position: static; opacity: 1; pointer-events: auto; }
+
+/* Expanded mode keeps the classic labeled sidebar */
+.sidebar:not(.collapsed) .nav-item { width: auto; height: auto; }
+.sidebar:not(.collapsed) .nav-label { position: static; opacity: 1; }
+body.keep-sidebar-detail .detail-overlay { left: var(--sidebar-w); }
+body.keep-sidebar-detail:not(.sb-collapsed) .detail-overlay { left: 234px; }
+html[dir="rtl"] body.keep-sidebar-detail .detail-overlay { left: 0; right: var(--sidebar-w); }
+html[dir="rtl"] body.keep-sidebar-detail:not(.sb-collapsed) .detail-overlay { right: 234px; }
+@media (max-width: 900px) {
+  body.keep-sidebar-detail .detail-overlay,
+  html[dir="rtl"] body.keep-sidebar-detail .detail-overlay { left: 0; right: 0; }
+}

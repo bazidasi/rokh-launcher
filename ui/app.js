@@ -567,6 +567,31 @@
     };
 
     if ($("#btn-brand-home")) $("#btn-brand-home").onclick = goHomeLibrary;
+    if ($("#btn-rail-home")) $("#btn-rail-home").onclick = goHomeLibrary;
+    const foldersBtn = $("#btn-folders-toggle");
+    if (foldersBtn) {
+      foldersBtn.onclick = (e) => {
+        e.stopPropagation();
+        const sb = $("#sidebar");
+        const open = sb.classList.toggle("folders-open");
+        foldersBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        foldersBtn.classList.toggle("active", open);
+      };
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest("#sidebar .sidebar-section, #btn-folders-toggle")) {
+          $("#sidebar").classList.remove("folders-open");
+          foldersBtn.setAttribute("aria-expanded", "false");
+          foldersBtn.classList.remove("active");
+        }
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          $("#sidebar").classList.remove("folders-open");
+          foldersBtn.setAttribute("aria-expanded", "false");
+          foldersBtn.classList.remove("active");
+        }
+      });
+    }
     if ($("#btn-autosort-genres")) {
       $("#btn-autosort-genres").onclick = async () => {
         const res = await state.api.auto_sort_all_genres(false);
@@ -621,7 +646,7 @@
       if (e.button === 3 || e.button === 4) { e.preventDefault(); e.stopPropagation(); }
     }, true);
 
-    $$(".nav-item").forEach((btn) => {
+    $$(".nav-item[data-view]").forEach((btn) => {
       btn.onclick = () => {
         const nextView = btn.dataset.view;
         if (state.view === nextView && $("#detail-overlay").classList.contains("hidden")) return;
@@ -738,7 +763,7 @@
 
   // ================= SIDEBAR =================
   function renderSidebar() {
-    $$(".nav-item").forEach((el) => el.classList.toggle("active", el.dataset.view === state.view));
+    $$(".nav-item[data-view]").forEach((el) => el.classList.toggle("active", el.dataset.view === state.view));
     $("#badge-library-count").textContent = state.games.length;
     $("#badge-fav-count").textContent = state.games.filter((g) => g.favorite).length;
 
@@ -764,6 +789,9 @@
     $$(".col-chip", colHost).forEach((btn) => {
       btn.onclick = () => {
         closeDetail();
+        $("#sidebar").classList.remove("folders-open");
+        const fb = $("#btn-folders-toggle");
+        if (fb) { fb.setAttribute("aria-expanded", "false"); fb.classList.remove("active"); }
         state.view = `collection:${btn.dataset.col}`;
         renderSidebar();
         renderMain();
@@ -5491,7 +5519,10 @@
       if (window.KESTREL_I18N) {
         window.KESTREL_I18N.setLanguage(state.settings.language || "en");
       }
-      if (state.settings.sidebar_collapsed) {
+      if (state.settings.sidebar_collapsed === false) {
+        $("#sidebar").classList.remove("collapsed");
+        document.body.classList.remove("sb-collapsed");
+      } else {
         $("#sidebar").classList.add("collapsed");
         document.body.classList.add("sb-collapsed");
       }
