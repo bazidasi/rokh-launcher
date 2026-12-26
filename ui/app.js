@@ -3,6 +3,9 @@
   "use strict";
 
   const THEMES = [
+    // Rokh neo-brutalist defaults (fork of Kestrel Launcher, MIT)
+    { id: "rokh-dark", group: "dark", name: "Rokh Dark رخ", desc: "Neo-brutalist plum ink, cream & amber", bg: "#17102b", grad: "#17102b", surface: "#241743", accent: "#ffb703", text: "#fff6e5" },
+    { id: "rokh-light", group: "light", name: "Rokh Light رخ", desc: "Neo-brutalist cream, ink & amber", bg: "#fff6e5", grad: "#fff6e5", surface: "#ffffff", accent: "#ffb703", text: "#111111" },
     // Dark (with tasteful gradients; Stealth OLED stays true black)
     { id: "obsidian", group: "dark", name: "Obsidian", desc: "Midnight slate gradient & blue", bg: "#0c0e13", grad: "linear-gradient(145deg,#0b0e16,#131b2b)", surface: "#171d29", accent: "#58a6ff", text: "#f1f4f9" },
     { id: "ember", group: "dark", name: "Midnight Ember", desc: "Bronze espresso gradient & gold", bg: "#110c0a", grad: "linear-gradient(145deg,#17100c,#2b1911)", surface: "#221712", accent: "#f59e0b", text: "#fbf3ec" },
@@ -242,7 +245,7 @@
   }
 
   function applyTheme(themeId) {
-    document.documentElement.setAttribute("data-theme", themeId || "obsidian");
+    document.documentElement.setAttribute("data-theme", themeId || "rokh-dark");
     state.settings.theme = themeId;
   }
 
@@ -436,7 +439,7 @@
   function hydrateChromeIcons() {
     // Prefer custom generated kestrel_mark.png with crisp SVG fallback
     const b = $("#brand-ico");
-    b.innerHTML = `<img src="assets/kestrel_mark.png" alt="Kestrel" style="width:24px;height:24px;border-radius:6px" onerror="this.parentElement.innerHTML=window.AG_ICONS.logo" />`;
+    b.textContent = "رخ"; b.setAttribute("aria-label", "Rokh");
     $("#btn-sidebar-toggle").innerHTML = icon("sidebar");
     $("#btn-hist-back").innerHTML = icon("back");
     $("#btn-hist-fwd").innerHTML = icon("forward");
@@ -4533,7 +4536,7 @@
     let step = 0;
     const draft = {
       ui_mode: state.settings.ui_mode || "detailed",
-      theme: state.settings.theme || "obsidian",
+      theme: state.settings.theme || "rokh-dark",
       roundness: state.settings.roundness || "balanced",
       motion: state.settings.motion || "full",
       auto_backup_on_launch: state.settings.auto_backup_on_launch !== false,

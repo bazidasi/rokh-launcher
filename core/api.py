@@ -159,6 +159,8 @@ if os.name == "nt":
 
 LIGHT_THEMES = {"arctic", "paper", "matcha", "solarized", "sakura"}
 THEME_BG_HEX = {
+    "rokh-dark": "#17102b",
+    "rokh-light": "#fff6e5",
     "obsidian": "#0c0e13",
     "ember": "#110c0a",
     "graphite": "#131315",
@@ -370,7 +372,7 @@ class LauncherAPI:
         hwnd = self._hwnd()
         _set_corner_pref(hwnd, rounded=True)
         settings = self._storage.get_settings()
-        self._apply_theme_chrome(settings.get("theme", "obsidian"))
+        self._apply_theme_chrome(settings.get("theme", "rokh-dark"))
         ico_path = Path(__file__).resolve().parent.parent / "ui" / "assets" / "kestrel.ico"
         if ico_path.is_file() and self._window and getattr(self._window, "native", None):
             try:
