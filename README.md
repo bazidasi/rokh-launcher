@@ -2,14 +2,14 @@
   <img src="ui/assets/rokh_banner.png" alt="Rokh Launcher" width="100%" />
 </p>
 
-<h1 align="center">Kestrel Launcher</h1>
+<h1 align="center">Rokh Launcher (رخ)</h1>
 
 <p align="center">
   A fast, modern Windows desktop launcher for local DRM-free games with automatic save backups, PlayStation-style trophies, unified OptiScaler &amp; DLSS preset management, Unreal Engine tweaking, cloud sync, media gallery integration, and rankings.
 </p>
 
 <p align="center">
-  <a href="https://github.com/praetor-git/kestrel-launcher/releases/latest"><strong>Download v1.2.0 Installer</strong></a>
+  <a href="https://github.com/bazidasi/rokh-launcher/releases/latest"><strong>Download Rokh v1.0.0 Installer</strong></a>
   &middot;
   <a href="#features">Features</a>
   &middot;
@@ -67,7 +67,7 @@
 - Built-in thumbnail generation, direct **Copy Image to Clipboard**, and **Open With** Windows app chooser.
 
 ### Updates & Data Safety
-- Direct **GitHub Page**, **Releases**, and **Report an Issue** links inside **Settings → About**, preconfigured for in-app updates from `praetor-git/kestrel-launcher`.
+- Direct **GitHub Page**, **Releases**, and **Report an Issue** links inside **Settings → About**, preconfigured for in-app updates from `bazidasi/rokh-launcher`.
 - Installed builds separate user data (`%LOCALAPPDATA%\Kestrel Launcher\data`) from application files so updates never overwrite saves, covers, or settings.
 - In-app updater supporting HTTPS JSON manifests, GitHub Releases, and local `.exe` / `.zip` update packages (with SHA-256 verification and automatic pre-update safety snapshots).
 
@@ -76,9 +76,9 @@
 ## Installation
 
 ### Option 1 — Standalone Windows Installer (Recommended)
-1. Download **`Kestrel-Launcher-Setup-1.2.0.exe`** from the [Releases](https://github.com/praetor-git/kestrel-launcher/releases/latest) page.
+1. Download **`Rokh-Launcher-Setup-1.0.0.exe`** from the [Releases](https://github.com/bazidasi/rokh-launcher/releases/latest) page.
 2. Run the installer and follow the setup wizard (includes options for Desktop and Start Menu shortcuts).
-3. Launch **Kestrel Launcher** — no separate Python installation is required.
+3. Launch **Rokh Launcher** — no separate Python installation is required. The installer is not code-signed yet, so Windows SmartScreen may warn on first run (**More info → Run anyway**).
 
 > **Requirements:** Windows 10 or Windows 11 (64-bit) and [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/) (pre-installed on Windows 11 and most Windows 10 systems).
 
@@ -91,8 +91,8 @@
 
 #### Setup
 ```powershell
-git clone https://github.com/praetor-git/kestrel-launcher.git
-cd kestrel-launcher
+git clone https://github.com/bazidasi/rokh-launcher.git
+cd rokh-launcher
 pip install -r requirements.txt
 ```
 

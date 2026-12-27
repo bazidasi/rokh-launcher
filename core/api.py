@@ -100,7 +100,7 @@ from .saves import (
 from .scanner import analyze_game_folder, clean_game_title, detect_engine, extract_steam_appid, find_game_executables, scan_library_root
 from .hltb import fetch_hltb_estimate
 from .perf_estimator import estimate_game_performance, rate_hardware, search_online_titles
-from .storage import APP_NAME, APP_REPO_SLUG, APP_REPO_URL, APP_ROOT, APP_VERSION, BACKUPS_DIR, COVERS_DIR, DATA_DIR, DLSS_VAULT_DIR, LOGS_DIR, OPTISCALER_VAULT_DIR, RANKING_ASSETS_DIR, Storage
+from .storage import APP_NAME, APP_REPO_SLUG, APP_REPO_URL, APP_ROOT, APP_VERSION, RESOURCE_ROOT, BACKUPS_DIR, COVERS_DIR, DATA_DIR, DLSS_VAULT_DIR, LOGS_DIR, OPTISCALER_VAULT_DIR, RANKING_ASSETS_DIR, Storage
 from .updater import apply_local_update_package, check_for_updates, download_and_apply_update
 from .win_media import copy_image_to_clipboard, open_with_chooser
 
@@ -373,7 +373,7 @@ class LauncherAPI:
         _set_corner_pref(hwnd, rounded=True)
         settings = self._storage.get_settings()
         self._apply_theme_chrome(settings.get("theme", "rokh-dark"))
-        ico_path = Path(__file__).resolve().parent.parent / "ui" / "assets" / "rokh.ico"
+        ico_path = RESOURCE_ROOT / "ui" / "assets" / "rokh.ico"
         if ico_path.is_file() and self._window and getattr(self._window, "native", None):
             try:
                 from System import Action
@@ -632,7 +632,7 @@ class LauncherAPI:
                 if getattr(self, "_tray_icon", None) is not None:
                     return
                 ni = WinForms.NotifyIcon()
-                ico_path = APP_ROOT / "ui" / "assets" / "rokh.ico"
+                ico_path = RESOURCE_ROOT / "ui" / "assets" / "rokh.ico"
                 try:
                     ni.Icon = Drawing.Icon(str(ico_path)) if ico_path.is_file() else Drawing.SystemIcons.Application
                 except Exception:

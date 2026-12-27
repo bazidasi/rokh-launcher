@@ -13,7 +13,15 @@ from pathlib import Path
 
 import webview
 
-APP_DIR = Path(__file__).resolve().parent
+# Frozen (PyInstaller) builds: the exe sits in the install folder while
+# bundled resources (ui/) live under sys._MEIPASS (_internal). From source,
+# both are the repo root.
+if getattr(sys, "frozen", False):
+    APP_DIR = Path(sys.executable).resolve().parent
+    RESOURCE_DIR = Path(getattr(sys, "_MEIPASS", APP_DIR)).resolve()
+else:
+    APP_DIR = Path(__file__).resolve().parent
+    RESOURCE_DIR = APP_DIR
 if str(APP_DIR) not in sys.path:
     sys.path.insert(0, str(APP_DIR))
 
@@ -21,7 +29,7 @@ from core.api import LauncherAPI  # noqa: E402
 from core.media import get_or_build_thumbnail, resolve_media_token  # noqa: E402
 from core.storage import COVERS_DIR, LOGS_DIR, RANKING_ASSETS_DIR, Storage  # noqa: E402
 
-UI_DIR = APP_DIR / "ui"
+UI_DIR = RESOURCE_DIR / "ui"
 ICON_PATH = UI_DIR / "assets" / "rokh.ico"
 mimetypes.add_type("font/woff2", ".woff2")
 mimetypes.add_type("font/woff", ".woff")
@@ -208,7 +216,56 @@ def _sanitize_initial_geometry(win_cfg: dict) -> tuple[int, int, int | None, int
         return width, height, max(0, ix), max(0, iy)
 
 
-def main() -> None:
+def _smoke_test(result_path: str | None) -> int:
+    """Headless CI check: bundled UI resolves and every core module imports.
+
+    Writes a result file when a path is given (windowed builds have no
+    stdout), returns 0 on success and 1 on any failure. Never opens a GUI.
+    """
+    import importlib
+    import pkgutil
+
+    lines: list[str] = []
+    ok = True
+    index = UI_DIR / "index.html"
+    lines.append(f"ui_index={index} exists={index.is_file()}")
+    ok = ok and index.is_file()
+    lines.append(f"icon_exists={ICON_PATH.is_file()}")
+    ok = ok and ICON_PATH.is_file()
+    try:
+        import core
+
+        # Explicit list as fallback: frozen (PYZ) packages may not be
+        # enumerable via pkgutil.
+        known = {
+            "achievements", "api", "cloud_sync", "config_fx", "covers",
+            "dlss_manager", "genres", "hardware", "hltb", "launcher",
+            "media", "nexus", "optiscaler", "pe_info", "perf_estimator",
+            "saves", "scanner", "storage", "ue_tweaker", "updater",
+            "win_media",
+        }
+        found = {m.name for m in pkgutil.iter_modules(core.__path__)}
+        for mod in sorted(known | found):
+            importlib.import_module(f"core.{mod}")
+            lines.append(f"import core.{mod}: ok")
+    except Exception as exc:  # noqa: BLE001 - report any import failure
+        ok = False
+        lines.append(f"import failure: {type(exc).__name__}: {exc}")
+    lines.append("SMOKE_OK" if ok else "SMOKE_FAILED")
+    report = "\n".join(lines) + "\n"
+    if result_path:
+        Path(result_path).write_text(report, encoding="utf-8")
+    else:
+        print(report, end="")
+    return 0 if ok else 1
+
+
+def main() -> int:
+    for arg in sys.argv[1:]:
+        if arg == "--smoke-test":
+            return _smoke_test(None)
+        if arg.startswith("--smoke-test="):
+            return _smoke_test(arg.split("=", 1)[1])
     _setup_logging()
     storage = Storage()
     server, port = _start_local_server()
@@ -232,7 +289,7 @@ def main() -> None:
     }.get(settings.get("theme", "obsidian"), "#0c0e13")
 
     window = webview.create_window(
-        title="Kestrel Launcher",
+        title="Rokh Launcher",
         url=f"http://127.0.0.1:{port}/index.html",
         js_api=api,
         width=width,
@@ -263,7 +320,8 @@ def main() -> None:
     finally:
         api.win_dispose_tray()
         server.shutdown()
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

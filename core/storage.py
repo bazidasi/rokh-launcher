@@ -6,6 +6,7 @@ import copy
 import json
 import os
 import shutil
+import sys
 import threading
 import time
 import uuid
@@ -14,10 +15,25 @@ from typing import Any
 
 APP_VERSION = "1.0.0"
 APP_NAME = "Kestrel"
-APP_REPO_SLUG = "praetor-git/kestrel-launcher"
+APP_REPO_SLUG = "bazidasi/rokh-launcher"
 APP_REPO_URL = f"https://github.com/{APP_REPO_SLUG}"
 
-APP_ROOT = Path(__file__).resolve().parent.parent
+
+def _resolve_app_root() -> Path:
+    """Install/source root. When frozen (PyInstaller), this is the folder
+    containing the executable, so installed.flag/portable.flag placed next
+    to the exe are found. In a source checkout it is the repo root."""
+    if getattr(sys, "frozen", False):
+        return Path(sys.executable).resolve().parent
+    return Path(__file__).resolve().parent.parent
+
+
+APP_ROOT = _resolve_app_root()
+
+# Bundled read-only resources (ui/ assets). Under PyInstaller onedir these
+# live in the _internal folder exposed as sys._MEIPASS; from source they
+# sit next to the code under APP_ROOT.
+RESOURCE_ROOT = Path(getattr(sys, "_MEIPASS", APP_ROOT)).resolve() if getattr(sys, "frozen", False) else APP_ROOT
 
 
 def _resolve_data_dir() -> Path:

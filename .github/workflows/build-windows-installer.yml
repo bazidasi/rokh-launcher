@@ -1,0 +1,101 @@
+name: Build Windows installer
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to upload the installer to"
+        required: true
+        default: "v1.0.0"
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-installer:
+    runs-on: windows-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        shell: pwsh
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pyinstaller
+
+      - name: Build frozen app (PyInstaller onedir)
+        shell: pwsh
+        run: |
+          pyinstaller packaging/rokh.spec --noconfirm
+          if (-not (Test-Path "dist\Rokh\Rokh.exe")) { throw "dist\Rokh\Rokh.exe was not produced" }
+          # Marker so the app stores user data in %LOCALAPPDATA% (installed mode)
+          New-Item -ItemType File -Path "dist\Rokh\installed.flag" -Force | Out-Null
+
+      - name: Smoke test frozen exe (headless)
+        shell: pwsh
+        run: |
+          $result = Join-Path $PWD "smoke-result.txt"
+          $proc = Start-Process -FilePath "dist\Rokh\Rokh.exe" -ArgumentList "--smoke-test=$result" -Wait -PassThru
+          if (Test-Path $result) { Get-Content $result }
+          if ($proc.ExitCode -ne 0) { throw "Smoke test exited with code $($proc.ExitCode)" }
+          if (-not (Test-Path $result) -or -not (Select-String -Path $result -Pattern "SMOKE_OK" -Quiet)) {
+            throw "Smoke test did not report SMOKE_OK"
+          }
+
+      - name: Build installer (Inno Setup)
+        shell: pwsh
+        run: |
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            choco install innosetup -y --no-progress
+          }
+          if (-not (Test-Path $iscc)) { throw "ISCC.exe not found" }
+          & $iscc "packaging\rokh-installer.iss"
+          if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed with code $LASTEXITCODE" }
+          $setup = Get-ChildItem "dist\installer\Rokh-Launcher-Setup-*.exe" | Select-Object -First 1
+          if (-not $setup) { throw "Installer was not produced" }
+          Write-Host "Installer: $($setup.FullName) ($($setup.Length) bytes)"
+
+      - name: Compute SHA-256 checksum
+        shell: pwsh
+        run: |
+          $setup = Get-ChildItem "dist\installer\Rokh-Launcher-Setup-*.exe" | Select-Object -First 1
+          $hash = (Get-FileHash $setup.FullName -Algorithm SHA256).Hash.ToLower()
+          "$hash  $($setup.Name)" | Out-File -Encoding ascii "$($setup.FullName).sha256"
+          Write-Host "SHA256: $hash"
+
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: rokh-windows-installer
+          path: |
+            dist/installer/Rokh-Launcher-Setup-*.exe
+            dist/installer/Rokh-Launcher-Setup-*.exe.sha256
+            smoke-result.txt
+
+      - name: Upload installer to GitHub release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = "${{ inputs.tag }}"
+          if (-not $tag) { $tag = "${{ github.ref_name }}" }
+          $setup = Get-ChildItem "dist\installer\Rokh-Launcher-Setup-*.exe" | Select-Object -First 1
+          gh release upload $tag $setup.FullName "$($setup.FullName).sha256" --clobber
+          if ($LASTEXITCODE -ne 0) { throw "gh release upload failed" }
+          # Refresh notes for the v1.0.0 release (installer now included)
+          if ($tag -eq "v1.0.0" -and (Test-Path "packaging\release-notes-v1.0.0.md")) {
+            gh release edit $tag --notes-file "packaging\release-notes-v1.0.0.md"
+            if ($LASTEXITCODE -ne 0) { throw "gh release edit failed" }
+          }
+          gh release view $tag
