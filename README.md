@@ -20,6 +20,18 @@
   <a href="CHANGELOG.md">Changelog</a>
 </p>
 
+## Screenshots
+
+![Before and after: Kestrel UI vs Rokh neo-brutalist redesign](docs/screenshots/before-after.png)
+
+| Library — dark | Library — light |
+| :---: | :---: |
+| <img src="docs/screenshots/library-dark.png" width="100%" /> | <img src="docs/screenshots/library-light.png" width="100%" /> |
+| **Library — Persian (RTL)** | **Trophies** |
+| <img src="docs/screenshots/library-fa-rtl.png" width="100%" /> | <img src="docs/screenshots/trophies-dark.png" width="100%" /> |
+
+![Settings](docs/screenshots/settings-dark.png)
+
 ---
 
 ## Features
